@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","10489","@smokeregister test case","chromium","2026-12-01","passed","2026-12-01","tc combine","tcCombine.spec.js","",""
+"","4766","@regressionLogin test case","chromium","2026-12-01","passed","2026-12-01","tc combine","tcCombine.spec.js","",""

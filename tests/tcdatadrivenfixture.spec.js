@@ -1,0 +1,47 @@
+/*import {test,expect} from '@playwright/test'
+import {HomePage} from '../pageobject/HomePage'
+import {RegistrationPage} from '../pageobject/RegistrationPage'
+
+test('register', async({page})=>{
+    const homepage =new HomePage(page)
+    await homepage.goTo()
+    await homepage.clickOnRegisterLink()
+
+    const registerpage = new RegistrationPage(page)
+    await registerpage.registerUser('diksha','srivastava','Mytic F-604','Pune','Maharrastra','411057','8299609030','2345672','dikshasri','Ship@1884')
+    //fname,lname,address,city,state,zipcode,phonenumber,ssn,username,password
+    await registerpage.clickOnRegisterButton()
+    await expect (page).toHaveURL('https://parabank.parasoft.com/parabank/register.htm')
+}
+)*/
+//import{test, expect} from '@playwright/test'
+import {POManager} from '../pageobject/POManager'
+// import testData from '../utils/data.json'
+import { customtest as test,expect } from '../fixture/testfixture'
+
+
+test('register test case', async({page, testdataForregistration})=>
+{
+    const pomanager = new POManager(page)
+    const homepage=pomanager.getHomePage()
+    await homepage.goTo()
+    await homepage.clickOnRegisterLink()
+
+    const registerPage = pomanager.getRegistrationPage()
+    await registerPage.registerUser(
+        testdataForregistration.firstname,
+        testdataForregistration.lastname,
+        testdataForregistration.address,
+        testdataForregistration.city,
+        testdataForregistration.state,
+        testdataForregistration.zipcode,
+        testdataForregistration.phonenumber,
+        testdataForregistration.ssn,
+        testdataForregistration.username,
+        testdataForregistration.password,
+        testdataForregistration.confirmpassword
+    )
+    //fname,lname,address,city,state,zipcode,phonenumber,ssn,username,password
+    await registerPage.clickOnRegisterButton()
+    await expect (page).toHaveURL('https://parabank.parasoft.com/parabank/register.htm')
+})
