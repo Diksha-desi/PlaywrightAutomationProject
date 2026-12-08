@@ -15,12 +15,13 @@ test('register', async({page})=>{
 }
 )*/
 //import{test, expect} from '@playwright/test'
+//import { expect } from '@playwright/test';
 import {POManager} from '../pageobject/POManager'
 // import testData from '../utils/data.json'
 import { customtest as test,expect } from '../fixture/testfixture'
 test.describe.serial('tc combine',()=>{
     test('@smokeregister test case', async({page, testdataForregistration})=>
-{
+    {
     const pomanager = new POManager(page)
     const homepage=pomanager.getHomePage()
     await homepage.goTo()
@@ -54,6 +55,25 @@ test('@regressionLogin test case', async({page, testdataForregistration})=>
     await loginpage.logintoapplication(testdataForregistration.username, testdataForregistration.password)
 
 })
+
+test('Open Account Page', async({page, testdataForregistration}) =>
+{
+    const pomanager = new POManager(page)
+    const homepage=pomanager.getHomePage()
+    await homepage.goTo()
+    const loginpage = pomanager.getLoginPage()
+    await loginpage.logintoapplication(testdataForregistration.username, testdataForregistration.password)
+    await expect (page).toHaveURL('https://parabank.parasoft.com/parabank/overview.htm')
+    //const openaccount = new OpenAccount(page)
+    const openaccount = pomanager.getOpenAccount()
+    await openaccount.clickOpenAccount()
+   // await openaccount. goTo()
+    //  const opt = await this.page.locator('#type').all()
+    //     for (let op of opt){
+    //         console.log(await op.textContent())
+    //     }
+    //     console.log('numbers of element :',await page.locator('#type').count() )
+    //     await expect (this.page.locator('#type')).toHaveCount(2)
+    //     await page.locator('#type').selectOption("0")
 })
-
-
+})

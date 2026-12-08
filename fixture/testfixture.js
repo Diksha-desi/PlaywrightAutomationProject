@@ -12,9 +12,9 @@ export const customtest = test.extend(
     zipcode: "12345",
     phonenumber: "1234567898",
     ssn: "1234512345",
-    username: "Testers",
-    password: "1234567891",
-    confirmpassword: "1234567891"
+    username: "Shiprasri1", ///"Testers",
+    password: "SHip@18841", //1234567891",
+    confirmpassword: "SHip@18841"
   }
 });
 
