@@ -76,4 +76,50 @@ test('Open Account Page', async({page, testdataForregistration}) =>
     //     await expect (this.page.locator('#type')).toHaveCount(2)
     //     await page.locator('#type').selectOption("0")
 })
+
+test('@smoke Account overview displays account information', async ({
+    page,
+    testdataForregistration
+}) =>
+{
+    const pomanager = new POManager(page)
+    await pomanager.getHomePage().goTo()
+    await pomanager
+        .getLoginPage()
+        .logintoapplication(
+            testdataForregistration.username,
+            testdataForregistration.password
+        )
+
+    const accountOverview = pomanager.getAccountOverviewPage()
+    await accountOverview.verifyPageLoaded()
+
+    const accountCount = await accountOverview.getAccountCount()
+    expect(accountCount).toBeGreaterThan(0)
+
+    await accountOverview.openFirstAccount()
+    await expect(page).toHaveURL(/\/parabank\/activity\.htm/)
+})
+
+test('@smoke Transfer funds between accounts', async ({
+    page,
+    testdataForregistration
+}) =>
+{
+    const pomanager = new POManager(page)
+    await pomanager.getHomePage().goTo()
+    await pomanager
+        .getLoginPage()
+        .logintoapplication(
+            testdataForregistration.username,
+            testdataForregistration.password
+        )
+
+    await expect(page).toHaveURL(/\/parabank\/overview\.htm$/)
+
+    const transferFunds = pomanager.getTransferFundsPage()
+    await transferFunds.open()
+    await transferFunds.transfer('1.00')
+    await transferFunds.verifyTransferComplete('1.00')
+})
 })
