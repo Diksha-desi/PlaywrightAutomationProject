@@ -60,32 +60,51 @@
 
       // WAP to check  a person is adult or minor 
 
-      let age=18
+      // let age=18
 
-      if(age>=18)
-      {
-        console.log('adult')
-      }else
-      {
-         console.log('mninor')
-      }
+      // if(age>=18)
+      // {
+      //   console.log('adult')
+      // }else
+      // {
+      //    console.log('mninor')
+      // }
 
-      // ladder else if 
+      // // ladder else if 
 
-       let marks=30
+      //  let marks=30
 
-       if(marks>=90)
-       {
-         console.log('Grade  A ')
-       }
-       else if(marks>=70)
-       {
+      //  if(marks>=90)
+      //  {
+      //    console.log('Grade  A ')
+      //  }
+      //  else if(marks>=70)
+      //  {
+      //    console.log('Grade B')
+      //  }
+      //   else if(marks>=50)
+      //   {
+      //       console.log('Grade C')
+      //   }
+      //   else{
+      //        console.log('Fail')
+      //   }
+
+        //nested else if
+        let marks = 70
+        if(marks>=40){        
+         if (marks >= 90) {
+            console.log('Grade A')
+        }
+        else if(marks>=70){
          console.log('Grade B')
-       }
-        else if(marks>=50)
-        {
-            console.log('Grade C')
+        }
+        else if(marks>=50){
+         console.log('Grade C')
         }
         else{
-             console.log('Fail')
+         console.log('Average Marks')
+        }}
+        else{
+         console.log('Fail')
         }
