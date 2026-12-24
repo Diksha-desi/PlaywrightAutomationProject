@@ -116,3 +116,30 @@ let mulG=(a,b)=>{
     return c
 }
 console.log(mulG(40,70))
+
+
+//callBack Function:- A function which is passed as an argument to another function is called callback function
+
+// function great(name){
+//     console.log(name)
+// }
+// great('Hello Javascript')
+
+// function work(){
+//     console.log('I am working')
+// }
+
+// work()
+
+//Example of callback function
+function great1(name,callback){
+    console.log(name)
+    callback()
+}
+
+
+function callback(){
+    console.log('Javascript')
+}
+
+great1('I am not working', callback)
